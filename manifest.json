@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Ooppla",
+  "version": "1.1",
+  "description": "Zeigt an auf welchen Environment du gerade bist.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config.js", "main.js"],
+      "css": ["style.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ooppla Einstellungen"
+  }
+}

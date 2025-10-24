@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Ooppla Einstellungen</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            min-width: 500px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .env-section {
+            margin-bottom: 32px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .env-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .env-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 2px solid #ddd;
+        }
+
+        .env-name {
+            font-weight: 600;
+            font-size: 18px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: flex-end;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #007cba;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #005a8a;
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Ooppla Einstellungen</h1>
+        
+        <div id="status" class="status"></div>
+
+        <form id="configForm">
+            <div class="env-section">
+                <div class="env-header">
+                    <div class="env-color" style="background-color: #ff3838;"></div>
+                    <div class="env-name">Production</div>
+                </div>
+                <label for="prodUrls">URLs für Production Environment:</label>
+                <textarea id="prodUrls" placeholder="ihre-domain.com&#10;app.ihre-domain.com"></textarea>
+                <div class="help-text">Eine URL pro Zeile. Domains ohne http:// oder https://</div>
+            </div>
+
+            <div class="env-section">
+                <div class="env-header">
+                    <div class="env-color" style="background-color: #ff7614;"></div>
+                    <div class="env-name">Test</div>
+                </div>
+                <label for="testUrls">URLs für Test Environment:</label>
+                <textarea id="testUrls" placeholder="test.ihre-domain.com&#10;staging.ihre-domain.com"></textarea>
+                <div class="help-text">Eine URL pro Zeile. Domains ohne http:// oder https://</div>
+            </div>
+
+            <div class="env-section">
+                <div class="env-header">
+                    <div class="env-color" style="background-color: #66b73b;"></div>
+                    <div class="env-name">Local</div>
+                </div>
+                <label for="localUrls">URLs für Local Environment:</label>
+                <textarea id="localUrls" placeholder="localhost&#10;127.0.0.1&#10;localhost:3000&#10;localhost:8080"></textarea>
+                <div class="help-text">Eine URL pro Zeile. Domains ohne http:// oder https://</div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="resetBtn" class="btn-secondary">Zurücksetzen</button>
+                <button type="submit" class="btn-primary">Speichern</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

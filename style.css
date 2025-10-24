@@ -1,0 +1,34 @@
+body {
+    --ooppla-banner-height: 0.4rem;
+    padding-top: var(--ooppla-banner-height) !important;
+}
+
+.ooppla-banner {
+    position: fixed;
+    top: 0;
+    left: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    background-color: var(--ooppla-banner-background);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--ooppla-banner-height);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+.ooppla-banner--prod {
+    --ooppla-banner-background: #ff3838; 
+}
+
+.ooppla-banner--test {
+    --ooppla-banner-background: #ff7614; 
+}
+
+.ooppla-banner--local {
+    --ooppla-banner-background: #66b73b; 
+}
